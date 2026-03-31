@@ -2,7 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Diagnóstico RQE Endoscopia 2026 | APROMED</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +32,7 @@
 
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-  body{font-family:var(--font);background:var(--c-snow);color:var(--c-ink);min-height:100vh}
+  body{font-family:var(--font);background:var(--c-snow);color:var(--c-ink);min-height:100vh;min-height:100dvh;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
 
   .page{max-width:560px;margin:0 auto;padding:0 20px}
 
@@ -153,7 +155,7 @@
   .res-list{margin-bottom:22px}
   .res-r{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--c-pearl)}
   .res-r:last-child{border-bottom:none}
-  .res-i{flex-shrink:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--c-mint);border-radius:6px;font-size:.65rem}
+  .res-i{flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--c-mint);border-radius:6px;color:var(--c-forest)}
   .res-x{font-size:.76rem;color:var(--c-graph);line-height:1.5}
   .res-x strong{color:var(--c-ink)}
 
@@ -172,20 +174,112 @@
   .start h1 em{font-style:normal;color:var(--c-emerald)}
   .start p{font-size:.86rem;color:var(--c-graph);line-height:1.6;max-width:420px;margin:0 auto}
   .start-badge{display:inline-block;font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--c-emerald);background:var(--c-mint);border:1px solid var(--c-sage-b);padding:6px 16px;border-radius:4px}
-  .btn-start{display:inline-flex;align-items:center;gap:8px;padding:16px 48px;background:var(--c-forest);color:#fff;font-family:var(--font);font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:none;border-radius:8px;cursor:pointer;transition:all .15s var(--ease)}
-  .btn-start:hover{background:var(--c-emerald);box-shadow:0 4px 16px rgba(20,83,45,.15)}
+  .btn-start{display:inline-flex;align-items:center;gap:8px;padding:16px 48px;background:var(--c-forest);color:#fff;font-family:var(--font);font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:none;border-radius:8px;cursor:pointer;transition:all .15s var(--ease);animation:pulse 2s ease infinite}
+  .btn-start:hover{background:var(--c-emerald);box-shadow:0 4px 16px rgba(20,83,45,.15);animation:none}
   .btn-start svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(20,83,45,.3)}50%{box-shadow:0 0 0 10px rgba(20,83,45,0)}}
 
   .foot{padding:28px 0 20px;text-align:center;font-size:.55rem;color:var(--c-slate);line-height:1.6}
 
-  @media(max-width:480px){
-    .card,.trans-card,.res-in{padding:22px 18px}
-    .opt{padding:11px 13px;font-size:.8rem}
-    .opt .ok{width:25px;height:25px;font-size:.55rem}
-    .frow{grid-template-columns:1fr 95px;gap:6px}
-    .fg input,.fg select{padding:11px;font-size:.82rem}
-    .trans-metrics{gap:0}
-    .trans-m{padding:10px 4px}
+  /* ══ MOBILE OPTIMIZATION ══ */
+
+  /* Prevent zoom on input focus (iOS) */
+  @media(max-width:768px){
+    .fg input,.fg select{font-size:16px !important}
+  }
+
+  @media(max-width:600px){
+    body{-webkit-text-size-adjust:100%}
+
+    .page{padding:0 16px}
+
+    /* Start screen */
+    .start{padding:40px 0 32px}
+    .start h1{font-size:1.4rem;padding:0 4px}
+    .start p{font-size:.84rem}
+    .btn-start{width:100%;justify-content:center;padding:18px 24px;font-size:.76rem}
+
+    /* Progress */
+    .prog{padding:0 0 20px;gap:8px}
+    .prog-dots{gap:3px}
+    .prog-ct{font-size:.58rem}
+
+    /* Cards */
+    .card,.trans-card{padding:24px 18px 22px;border-radius:12px}
+
+    /* Questions */
+    .qn{font-size:.5rem;margin-bottom:8px}
+    .qt{font-size:1rem;margin-bottom:20px}
+
+    /* Options — larger touch targets */
+    .opts{gap:8px}
+    .opt{
+      padding:14px 14px;
+      font-size:.84rem;
+      min-height:52px;
+      gap:12px;
+      border-radius:10px;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .opt .ok{width:28px;height:28px;font-size:.56rem;border-radius:7px}
+
+    /* Slider — larger thumb for mobile */
+    .sl-i::-webkit-slider-thumb{width:32px;height:32px}
+    .sl-i::-moz-range-thumb{width:32px;height:32px}
+    .sl-v{font-size:2.4rem}
+    .btn{padding:16px;font-size:.74rem}
+
+    /* Social proof transitions */
+    .trans.on{min-height:auto;padding:20px 0}
+    .trans-card{padding:32px 18px 24px}
+    .trans-num{font-size:3rem}
+    .trans-h{font-size:.95rem}
+    .trans-p{font-size:.78rem}
+    .trans-m{padding:12px 4px}
+    .trans-mv{font-size:1rem}
+    .trans-ml{font-size:.42rem}
+
+    /* Form */
+    .fhd{margin-bottom:22px}
+    .fh{font-size:1.15rem}
+    .fsb{font-size:.78rem}
+    .fg{margin-bottom:8px}
+    .fg input,.fg select{padding:14px 13px;border-radius:10px}
+    .frow{grid-template-columns:1fr 100px;gap:6px}
+    .fchk{margin:14px 0}
+    .fchk span{font-size:.68rem}
+    .btn{padding:18px;border-radius:10px}
+
+    /* Result */
+    .res{border-radius:12px}
+    .res-in{padding:24px 18px}
+    .res-badge{font-size:.5rem;padding:5px 10px}
+    .res-t{font-size:1.05rem}
+    .res-b{font-size:.78rem}
+    .res-r{padding:10px 0;gap:10px}
+    .res-i{width:26px;height:26px}
+    .res-x{font-size:.74rem}
+    .bwa{padding:18px;font-size:.72rem;border-radius:10px}
+
+    /* Trust bar */
+    .trust{gap:16px;padding-top:16px;margin-top:20px}
+    .trust dt{font-size:.88rem}
+
+    /* Footer */
+    .foot{padding:24px 0 calc(16px + env(safe-area-inset-bottom));font-size:.52rem}
+  }
+
+  /* Small phones */
+  @media(max-width:380px){
+    .page{padding:0 12px}
+    .start h1{font-size:1.25rem}
+    .card,.trans-card{padding:20px 14px}
+    .qt{font-size:.94rem}
+    .opt{padding:12px 12px;font-size:.8rem;min-height:48px}
+    .opt .ok{width:25px;height:25px}
+    .frow{grid-template-columns:1fr 90px}
+    .fg input,.fg select{padding:12px 11px}
+    .res-in{padding:20px 14px}
   }
 </style>
 </head>
@@ -197,9 +291,9 @@
 
   <!-- START SCREEN -->
   <section class="start" id="startScreen">
-    <h1>Descubra seu nível de preparação para o <em>RQE em Endoscopia 2026</em></h1>
-    <p>Menos de 2 minutos para receber um diagnóstico personalizado da sua preparação para a prova de título da SOBED.</p>
-    <div style="margin:24px 0 32px"><span class="start-badge">Exclusivo para médicos</span></div>
+    <h1>Sua experiência em Endoscopia é inquestionável. <em>Chegou a hora do seu título também ser.</em></h1>
+    <p>Descubra em 2 minutos o que está entre você e a aprovação no RQE — com quem já enfrentou essa prova e passou de primeira.</p>
+    <div style="margin:28px 0 0"></div>
     <button class="btn-start" onclick="startQuiz()">
       Iniciar diagnóstico
       <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
@@ -211,39 +305,39 @@
     <span class="prog-ct" id="pCt">1 / 7</span>
   </div>
 
-  <!-- P1 -->
+  <!-- P1 — SITUATION: Mapeia intenção -->
   <div class="scr" id="s1"><div class="card">
-    <div class="qn">Pergunta 01</div>
-    <div class="qt">Você pretende fazer a prova de título em Endoscopia (SOBED) em 2026?</div>
+    <div class="qn">Pergunta 01 — Situação</div>
+    <div class="qt">A prova de título da SOBED em 2026 já está no seu radar?</div>
     <div class="opts">
-      <button class="opt" onclick="pk(1,'Sim, já estou me preparando',4)"><span class="ok">A</span>Sim, já estou me preparando</button>
-      <button class="opt" onclick="pk(1,'Sim, mas ainda não comecei',3)"><span class="ok">B</span>Sim, mas ainda não comecei a estudar</button>
-      <button class="opt" onclick="pk(1,'Estou considerando',2)"><span class="ok">C</span>Estou considerando, mas não tenho certeza</button>
-      <button class="opt" onclick="pk(1,'Não pretendo em 2026',1)"><span class="ok">D</span>Não pretendo fazer em 2026</button>
+      <button class="opt" onclick="pk(1,'Sim, já estou me preparando',4)"><span class="ok">A</span>Sim, já comecei minha preparação</button>
+      <button class="opt" onclick="pk(1,'Sim, mas ainda não comecei',3)"><span class="ok">B</span>Pretendo fazer, mas ainda não comecei</button>
+      <button class="opt" onclick="pk(1,'Estou considerando',2)"><span class="ok">C</span>Estou avaliando se vale a pena este ano</button>
+      <button class="opt" onclick="pk(1,'Não pretendo em 2026',1)"><span class="ok">D</span>Ainda não é prioridade para 2026</button>
     </div>
   </div></div>
 
-  <!-- P2 -->
+  <!-- P2 — SITUATION: Mapeia método atual -->
   <div class="scr" id="s2"><div class="card">
-    <div class="qn">Pergunta 02</div>
-    <div class="qt">Como você está estudando hoje para a prova?</div>
+    <div class="qn">Pergunta 02 — Situação</div>
+    <div class="qt">Como tem sido sua rotina de estudo para a prova até agora?</div>
     <div class="opts">
-      <button class="opt" onclick="pk(2,'Sozinho com materiais próprios',3)"><span class="ok">A</span>Sozinho, com apostilas e materiais próprios</button>
-      <button class="opt" onclick="pk(2,'Videoaulas e cursos online',3)"><span class="ok">B</span>Videoaulas gravadas / cursos online</button>
-      <button class="opt" onclick="pk(2,'Estudo em grupo',2)"><span class="ok">C</span>Estudo em grupo ou com colegas</button>
-      <button class="opt" onclick="pk(2,'Não comecei a estudar',1)"><span class="ok">D</span>Não comecei a estudar ainda</button>
+      <button class="opt" onclick="pk(2,'Sozinho com materiais próprios',3)"><span class="ok">A</span>Estudo por conta própria, com apostilas e materiais que reúno</button>
+      <button class="opt" onclick="pk(2,'Videoaulas e cursos online',3)"><span class="ok">B</span>Acompanho videoaulas gravadas ou cursos online</button>
+      <button class="opt" onclick="pk(2,'Estudo em grupo',2)"><span class="ok">C</span>Estudo com colegas ou em grupos de revisão</button>
+      <button class="opt" onclick="pk(2,'Não comecei a estudar',1)"><span class="ok">D</span>Ainda não consegui encaixar estudo na rotina</button>
     </div>
   </div></div>
 
-  <!-- P3 -->
+  <!-- P3 — PROBLEM: Verbaliza a dor -->
   <div class="scr" id="s3"><div class="card">
-    <div class="qn">Pergunta 03</div>
-    <div class="qt">Qual a sua maior preocupação em relação à prova de título?</div>
+    <div class="qn">Pergunta 03 — Problema</div>
+    <div class="qt">Quando você pensa na prova de título, o que mais tira seu sono?</div>
     <div class="opts">
-      <button class="opt" onclick="pk(3,'Não sei o que a banca cobra',0)"><span class="ok">A</span>Não sei o que a banca realmente cobra</button>
-      <button class="opt" onclick="pk(3,'Falta tempo com a rotina',0)"><span class="ok">B</span>Falta tempo para estudar com a rotina de plantões</button>
-      <button class="opt" onclick="pk(3,'Medo de reprovar',0)"><span class="ok">C</span>Medo de reprovar e perder mais um ano</button>
-      <button class="opt" onclick="pk(3,'Conhecimento não vira acerto',0)"><span class="ok">D</span>Meu conhecimento prático não se traduz em acertos</button>
+      <button class="opt" onclick="pk(3,'Não sei o que a banca cobra',0)"><span class="ok">A</span>Não ter clareza do que a banca realmente cobra</button>
+      <button class="opt" onclick="pk(3,'Falta tempo com a rotina',0)"><span class="ok">B</span>Não ter tempo suficiente entre plantões, consultório e família</button>
+      <button class="opt" onclick="pk(3,'Medo de reprovar',0)"><span class="ok">C</span>O peso de reprovar e ter que esperar mais um ano inteiro</button>
+      <button class="opt" onclick="pk(3,'Conhecimento não vira acerto',0)"><span class="ok">D</span>Saber que tenho conhecimento, mas não conseguir converter em nota</button>
     </div>
   </div></div>
 
@@ -254,8 +348,8 @@
       <div class="trans-num" id="tn1">0</div>
       <div class="trans-unit">Médicos já preparados</div>
       <div class="trans-sep"></div>
-      <div class="trans-h">Você não está sozinho nessa jornada.</div>
-      <div class="trans-p">Em mais de 20 anos, a APROMED preparou milhares de médicos para provas de título com <strong>98,9% de excelência em parecer técnico da UFMG</strong>.</div>
+      <div class="trans-h">Sem o RQE, as melhores vagas passam direto. Planos de saúde mantêm barreiras. E a pergunta incômoda continua surgindo.</div>
+      <div class="trans-p">Nos últimos 20 anos, mais de 1.500 médicos confiaram na APROMED para acabar com isso. Nosso método, avaliado pela UFMG com <strong>98,9% de excelência</strong>, cobre todas as fases da preparação — com quem já enfrentou essa prova e passou de primeira.</div>
       <div class="trans-metrics">
         <div class="trans-m"><div class="trans-mv">20+</div><div class="trans-ml">Anos</div></div>
         <div class="trans-m"><div class="trans-mv">98,9%</div><div class="trans-ml">Excelência UFMG</div></div>
@@ -265,10 +359,10 @@
     </div>
   </div>
 
-  <!-- P4 -->
+  <!-- P4 — PROBLEM: Tempo sem título -->
   <div class="scr" id="s4"><div class="card">
-    <div class="qn">Pergunta 04</div>
-    <div class="qt">Há quantos anos você atua em Endoscopia sem o título de especialista?</div>
+    <div class="qn">Pergunta 04 — Problema</div>
+    <div class="qt">Há quanto tempo você atua em Endoscopia sem o título de especialista?</div>
     <div class="opts">
       <button class="opt" onclick="pk(4,'Menos de 2 anos',1)"><span class="ok">A</span>Menos de 2 anos</button>
       <button class="opt" onclick="pk(4,'Entre 2 e 5 anos',2)"><span class="ok">B</span>Entre 2 e 5 anos</button>
@@ -277,57 +371,76 @@
     </div>
   </div></div>
 
-  <!-- P5 SLIDER -->
+  <!-- P5 — IMPLICATION: Confronta com a própria insegurança -->
   <div class="scr" id="s5"><div class="card">
-    <div class="qn">Pergunta 05</div>
-    <div class="qt">De 0 a 10, quão confiante você se sente para passar na prova hoje?</div>
+    <div class="qn">Pergunta 05 — Implicação</div>
+    <div class="qt">Se a prova fosse amanhã, de 0 a 10, qual seria a sua confiança de aprovação?</div>
     <div class="sl-w">
-      <div class="sl-l"><span class="sl-lb">Nada confiante</span><span class="sl-lb">Totalmente preparado</span></div>
+      <div class="sl-l"><span class="sl-lb">Reprovação provável</span><span class="sl-lb">Aprovação certa</span></div>
       <input type="range" min="0" max="10" value="5" class="sl-i" id="slider">
-      <div class="sl-d"><div class="sl-v" id="slV">5</div><div class="sl-vl">sua confiança</div></div>
+      <div class="sl-d"><div class="sl-v" id="slV">5</div><div class="sl-vl">sua confiança hoje</div></div>
     </div>
     <button class="btn" onclick="pkSl()">Continuar</button>
   </div></div>
 
-  <!-- TRANSIÇÃO 2 (auto) -->
-  <div class="trans" id="t2">
-    <div class="trans-card">
-      <div class="trans-over">Quem já passou sabe</div>
-      <div class="trans-sep" style="margin-top:0"></div>
-      <div class="trans-h">A diferença entre quem passa e quem adia é o método.</div>
-      <div class="trans-testi">
-        <q>As mentorias semanais me ajudaram a identificar exatamente onde eu errava e a desenvolver um raciocínio clínico mais preciso para a prova.</q>
-        <div class="trans-tw"><div class="trans-ava">RM</div><div><div class="trans-tn">Dr. Rafael Martins</div><div class="trans-tr">Aprovado — Endoscopia / SOBED</div></div></div>
-      </div>
-      <div class="trans-testi">
-        <q>A abordagem prática mudou completamente minha forma de estudar. O acompanhamento constante me deu a segurança que faltava.</q>
-        <div class="trans-tw"><div class="trans-ava">AC</div><div><div class="trans-tn">Dra. Ana Carolina Souza</div><div class="trans-tr">Aprovada — Gastroenterologia</div></div></div>
-      </div>
-      <div class="trans-bar" id="tb2"></div>
-    </div>
-  </div>
 
-  <!-- P6 -->
+  <!-- P6 — IMPLICATION: Peso de tentativa anterior -->
   <div class="scr" id="s6"><div class="card">
-    <div class="qn">Pergunta 06</div>
-    <div class="qt">Você já tentou a prova de título em Endoscopia antes?</div>
+    <div class="qn">Pergunta 06 — Implicação</div>
+    <div class="qt">Você já enfrentou a prova de título em Endoscopia alguma vez?</div>
     <div class="opts">
       <button class="opt" onclick="pk(6,'Nunca tentei',2)"><span class="ok">A</span>Não, será minha primeira tentativa</button>
-      <button class="opt" onclick="pk(6,'Sim, não fui aprovado',3)"><span class="ok">B</span>Sim, mas não fui aprovado</button>
-      <button class="opt" onclick="pk(6,'Reprovei mais de uma vez',4)"><span class="ok">C</span>Sim, já reprovei mais de uma vez</button>
-      <button class="opt" onclick="pk(6,'Fiz outra especialidade',1)"><span class="ok">D</span>Não, mas já fiz prova de outra especialidade</button>
+      <button class="opt" onclick="pk(6,'Sim, não fui aprovado',3)"><span class="ok">B</span>Sim, mas não consegui a aprovação</button>
+      <button class="opt" onclick="pk(6,'Reprovei mais de uma vez',4)"><span class="ok">C</span>Sim, e já passei por essa frustração mais de uma vez</button>
+      <button class="opt" onclick="pk(6,'Fiz outra especialidade',1)"><span class="ok">D</span>Não nesta, mas já fiz de outra especialidade</button>
     </div>
   </div></div>
 
-  <!-- P7 -->
+  <!-- P7 — NEED-PAYOFF: Ele conclui que precisa de ajuda -->
   <div class="scr" id="s7"><div class="card">
-    <div class="qn">Pergunta 07</div>
-    <div class="qt">Se existisse um método comprovado com acompanhamento semanal de especialistas titulados, você investiria na sua aprovação em 2026?</div>
+    <div class="qn">Pergunta 07 — Decisão</div>
+    <div class="qt">Se existisse um método validado, com direcionamento semanal de especialistas que já passaram nessa prova, você priorizaria esse investimento na sua carreira?</div>
     <div class="opts">
-      <button class="opt" onclick="pk(7,'Sim, seria prioridade',4)"><span class="ok">A</span>Sim, seria prioridade para mim</button>
-      <button class="opt" onclick="pk(7,'Sim, se acessível',3)"><span class="ok">B</span>Sim, se o investimento for acessível</button>
-      <button class="opt" onclick="pk(7,'Talvez',2)"><span class="ok">C</span>Talvez, dependeria de mais informações</button>
-      <button class="opt" onclick="pk(7,'Não no momento',1)"><span class="ok">D</span>Não no momento</button>
+      <button class="opt" onclick="pk(7,'Sim, seria prioridade',4)"><span class="ok">A</span>Sim, seria minha prioridade agora</button>
+      <button class="opt" onclick="pk(7,'Sim, se acessível',3)"><span class="ok">B</span>Sim, desde que o investimento caiba no meu momento</button>
+      <button class="opt" onclick="pk(7,'Talvez',2)"><span class="ok">C</span>Precisaria entender melhor antes de decidir</button>
+      <button class="opt" onclick="pk(7,'Não no momento',1)"><span class="ok">D</span>Não é o momento certo para mim</button>
+    </div>
+  </div></div>
+
+  <!-- P8 — IMPLICATION: Custo financeiro de não ter o título -->
+  <div class="scr" id="s8"><div class="card">
+    <div class="qn">Pergunta 08 — Implicação</div>
+    <div class="qt">Quanto você estima que deixa de ganhar por ano em oportunidades que exigem o RQE?</div>
+    <div class="opts">
+      <button class="opt" onclick="pk(8,'Não sei estimar',1)"><span class="ok">A</span>Nunca parei para calcular</button>
+      <button class="opt" onclick="pk(8,'Até R$30 mil/ano',2)"><span class="ok">B</span>Provavelmente até R$30 mil por ano</button>
+      <button class="opt" onclick="pk(8,'Entre R$30-80 mil/ano',3)"><span class="ok">C</span>Entre R$30 mil e R$80 mil por ano</button>
+      <button class="opt" onclick="pk(8,'Mais de R$80 mil/ano',4)"><span class="ok">D</span>Mais de R$80 mil por ano, com certeza</button>
+    </div>
+  </div></div>
+
+  <!-- P9 — IMPLICATION: Comparação social -->
+  <div class="scr" id="s9"><div class="card">
+    <div class="qn">Pergunta 09 — Implicação</div>
+    <div class="qt">Colegas que começaram na Endoscopia junto com você já conquistaram o título?</div>
+    <div class="opts">
+      <button class="opt" onclick="pk(9,'Sim, a maioria já tem',4)"><span class="ok">A</span>Sim, a maioria já tem o RQE</button>
+      <button class="opt" onclick="pk(9,'Alguns já conseguiram',3)"><span class="ok">B</span>Alguns já conseguiram, outros não</button>
+      <button class="opt" onclick="pk(9,'Não sei dizer',1)"><span class="ok">C</span>Não acompanho a situação dos colegas</button>
+      <button class="opt" onclick="pk(9,'Nenhum tem ainda',2)"><span class="ok">D</span>Nenhum que eu conheça tem o título ainda</button>
+    </div>
+  </div></div>
+
+  <!-- P10 — NEED-PAYOFF: Qualifica objeção principal -->
+  <div class="scr" id="s10"><div class="card">
+    <div class="qn">Pergunta 10 — Decisão</div>
+    <div class="qt">Se você fosse investir em uma preparação dirigida para o RQE, o que mais pesaria na sua decisão?</div>
+    <div class="opts">
+      <button class="opt" onclick="pk(10,'Credibilidade do método',0)"><span class="ok">A</span>A credibilidade e o histórico de aprovação do método</button>
+      <button class="opt" onclick="pk(10,'Flexibilidade de horário',0)"><span class="ok">B</span>A flexibilidade para encaixar na minha rotina médica</button>
+      <button class="opt" onclick="pk(10,'Valor do investimento',0)"><span class="ok">C</span>O valor do investimento e a forma de pagamento</button>
+      <button class="opt" onclick="pk(10,'Acompanhamento individual',0)"><span class="ok">D</span>Ter acompanhamento real, não apenas aulas gravadas</button>
     </div>
   </div></div>
 
@@ -336,7 +449,7 @@
     <div class="fhd">
       <div class="fic">📋</div>
       <div class="fh">Seu diagnóstico está pronto.</div>
-      <p class="fsb">Preencha seus dados para acessar seu <strong>resultado personalizado</strong>.</p>
+      <p class="fsb">Preencha abaixo para descobrir o que falta entre a sua prática e o <strong>título que oficializa tudo isso no papel</strong>.</p>
     </div>
     <form id="lf" onsubmit="return sub(event)">
       <div class="fg"><input type="text" id="nome" placeholder="Nome" required></div>
@@ -375,8 +488,8 @@
     window.scrollTo({top:0,behavior:'smooth'});
   };
 
-  var A={},sc=0,TQ=7;
-  var flow=['s1','s2','s3','t1','s4','s5','t2','s6','s7','form'];
+  var A={},sc=0,TQ=10;
+  var flow=['s1','s2','s3','t1','s4','s5','s6','s7','s8','s9','s10','form'];
   var idx=0,qN=1;
   var TRANS_TIME=4500; /* ms auto-advance */
 
@@ -404,13 +517,12 @@
     idx++;if(idx>=flow.length)return;
     var nxt=flow[idx];
     /* Update question counter for question screens */
-    if(nxt[0]==='s'){var n=parseInt(nxt[1]);if(!isNaN(n))qN=n}
+    if(nxt[0]==='s'&&nxt!=='sp1'&&nxt!=='sp2'){var n=parseInt(nxt.slice(1));if(!isNaN(n))qN=n}
     syncP();
     show(nxt==='form'?'form':nxt);
 
     /* Auto-advance transitions */
     if(nxt==='t1'){runTrans('t1','tb1','tn1',1500,TRANS_TIME)}
-    if(nxt==='t2'){runTrans('t2','tb2',null,0,TRANS_TIME)}
   }
 
   /* ══ TRANSITION ANIMATION ══ */
@@ -425,14 +537,13 @@
       requestAnimationFrame(function(){bar.style.width='100%'});
     });
 
-    /* Counter animation */
+    /* Counter animation — synced with bar duration */
     if(countId){
       var el=document.getElementById(countId);
-      var start=0,end=countTarget,dur=1800;
+      var start=0,end=countTarget,dur=duration;
       var t0=performance.now();
       function tick(now){
         var p=Math.min((now-t0)/dur,1);
-        /* ease out */
         var ep=1-Math.pow(1-p,3);
         var v=Math.round(start+(end-start)*ep);
         el.textContent='+'+v.toLocaleString('pt-BR');
@@ -461,10 +572,56 @@
 
   /* ══ PROFILE ══ */
   function prof(){return sc>=17?'a':sc>=10?'b':'c'}
+
+  /* SVG icons for result items — professional, no emojis */
+  var IC={
+    target:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+    list:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+    users:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>',
+    clock:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    check:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    shield:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    award:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>',
+    door:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>'
+  };
+
   var P={
-    a:{badge:'Preparado sem direção',t:'Você tem o conhecimento. Falta o sistema certo para transformar isso em aprovação.',b:'Seu diagnóstico mostra experiência sólida e intenção clara. O que falta não é mais estudo — é <strong>método, direção e um sistema validado que organize tudo em aprovação</strong>.',items:[{i:'🎯',x:'<strong>Mapa 80/20 da banca:</strong> Estude apenas o que cai, na ordem certa.'},{i:'📝',x:'<strong>+500 questões comentadas:</strong> Simulados cronometrados no formato da SOBED.'},{i:'👨‍⚕️',x:'<strong>Mentorias semanais ao vivo:</strong> Casos clínicos com especialistas titulados.'},{i:'📌',x:'<strong>Revisão 7-3-1:</strong> Plano intensivo para os últimos dias antes da prova.'}],cta:'Falar com a equipe APROMED'},
-    b:{badge:'Em risco de adiamento',t:'A prova de 2026 se aproxima. Cada semana sem direção é uma semana perdida.',b:'Você tem a intenção, mas a preparação não está no ritmo. <strong>Sem um plano claro, o risco de mais um ano sem o título é real.</strong>',items:[{i:'📋',x:'<strong>Fase a fase:</strong> Do zero à prova, com clareza total do que estudar.'},{i:'⏱️',x:'<strong>Sua rotina:</strong> Um final de semana por mês. Sem abrir mão de plantões.'},{i:'💬',x:'<strong>Suporte real:</strong> Dúvidas respondidas por quem já passou pela prova.'},{i:'📌',x:'<strong>Mega Revisão 7-3-1:</strong> Revisão intensiva nos últimos 7 dias.'}],cta:'Garantir minha preparação'},
-    c:{badge:'Oportunidade em risco',t:'O RQE é o que separa sua carreira do próximo nível.',b:'O RQE pode não ser prioridade hoje — mas <strong>sem o título, vagas, credenciamentos e posições de liderança continuam inacessíveis</strong>.',items:[{i:'🛡️',x:'<strong>Blindagem jurídica:</strong> Divulgue sua especialidade com respaldo.'},{i:'💰',x:'<strong>Honorários:</strong> Comande o valor que sua expertise merece.'},{i:'🚪',x:'<strong>Acesso total:</strong> Concursos e coordenação exigem o RQE.'},{i:'👑',x:'<strong>Autoridade:</strong> Seu nome ganha peso em hospitais e sociedades.'}],cta:'Entender o impacto do RQE'}
+    a:{
+      badge:'Perfil identificado: Preparado sem direção',
+      t:'Você tem a experiência. Falta o sistema que transforma prática reconhecida em título oficial conquistado.',
+      b:'No consultório, no hospital ou no plantão, você já atendeu inúmeros casos e tomou decisões difíceis. Mas sem o RQE, falta a validação oficial. As melhores vagas passam direto. E a pergunta incômoda continua surgindo: <strong>"Mas você é especialista mesmo?"</strong> — O que falta não é conhecimento. É um método que organize o que você já sabe no formato que a banca exige. É exatamente isso que o AprovaMed 360° faz: cobre todas as fases da sua preparação, fase a fase, até a aprovação. <strong>Nossa equipe de especialistas titulados pela SOBED vai entrar em contato com você para montar, juntos, seu plano de aprovação.</strong>',
+      items:[
+        {i:IC.target,x:'<strong>Mapa 80/20 da banca:</strong> O que estudar, em que ordem e com qual prioridade — sem desperdiçar horas com o que não cai.'},
+        {i:IC.list,x:'<strong>Simulados no formato real:</strong> +500 questões comentadas e cronometradas no estilo exato da SOBED. Você ganha velocidade e reduz erros.'},
+        {i:IC.users,x:'<strong>Mentorias semanais com titulados:</strong> Discussão de casos reais e revisão dos temas mais cobrados — com quem já passou de primeira.'},
+        {i:IC.check,x:'<strong>Revisão Final 7-3-1:</strong> Plano intensivo para os últimos 7 dias, 72h e 24h antes da prova. Você chega focado, confiante e sabendo o que priorizar.'}
+      ],
+      cta:'Quero que a equipe entre em contato comigo'
+    },
+    b:{
+      badge:'Perfil identificado: Preparação em risco',
+      t:'Cada semana sem direção é uma semana que trabalha contra a sua aprovação em 2026.',
+      b:'Você já construiu uma carreira respeitada na Endoscopia. Mas sem o RQE, os melhores concursos, credenciamentos e posições de coordenação continuam fora de alcance. A intenção de fazer a prova existe — <strong>o que falta é sair do "vou estudar quando sobrar tempo" para um plano real que funcione dentro da sua rotina de plantões</strong>. O AprovaMed 360° é um extensivo que cabe em um final de semana por mês e cobre todas as fases da preparação. <strong>Nossa equipe vai entrar em contato para mostrar como encaixar essa preparação na sua agenda real.</strong>',
+      items:[
+        {i:IC.list,x:'<strong>Preparação fase a fase:</strong> Sequência clara do zero à prova — sem excesso de conteúdo, sem adivinhar prioridades.'},
+        {i:IC.clock,x:'<strong>Cabe na rotina médica:</strong> Um final de semana por mês. Sem abrir mão de consultório, hospital ou família.'},
+        {i:IC.users,x:'<strong>Suporte de quem já passou:</strong> Dúvidas respondidas por especialistas titulados pela SOBED/FBG, não por chatbots.'},
+        {i:IC.check,x:'<strong>Mega Revisão 7-3-1:</strong> Nos últimos dias antes da prova, você segue um plano de revisão intensivo e cirúrgico.'}
+      ],
+      cta:'Quero que a equipe entre em contato comigo'
+    },
+    c:{
+      badge:'Perfil identificado: Carreira em espera',
+      t:'O RQE é o passaporte para um novo nível de carreira. Cada ano sem ele tem um custo que não aparece na conta.',
+      b:'Talvez o título não pareça urgente hoje. Mas pense no que está em jogo: <strong>blindagem jurídica para divulgar sua especialidade, honorários de especialista em vez de negociar como generalista, peso no seu nome em hospitais e bancas, posições de liderança e coordenação técnica ao seu alcance</strong>. Tudo isso exige o RQE. E a cada ano que passa, o custo de não ter cresce — mesmo que invisível. <strong>Nossa equipe vai entrar em contato para uma conversa curta que pode mudar essa perspectiva.</strong>',
+      items:[
+        {i:IC.shield,x:'<strong>Blindagem jurídica:</strong> Divulgue sua especialidade com 100% de segurança e respaldo legal. Sem zona cinzenta.'},
+        {i:IC.award,x:'<strong>Honorários de especialista:</strong> Deixe de negociar como generalista. O título muda o valor percebido do seu trabalho.'},
+        {i:IC.door,x:'<strong>Acesso total:</strong> Os melhores concursos, credenciamentos em planos e posições de coordenação exigem o RQE.'},
+        {i:IC.users,x:'<strong>Status e influência:</strong> Torne-se membro pleno da sua sociedade médica. Em hospitais e bancas, sua palavra ganha um novo calibre.'}
+      ],
+      cta:'Quero que a equipe entre em contato comigo'
+    }
   };
 
   function showRes(){
@@ -472,9 +629,22 @@
     c.className='res p'+p.toUpperCase();
     var it=d.items.map(function(x){return'<div class="res-r"><div class="res-i">'+x.i+'</div><div class="res-x">'+x.x+'</div></div>'}).join('');
     var nm=document.getElementById('nome').value.trim();
-    var pL=p==='a'?'Preparado sem direção':p==='b'?'Em risco de adiamento':'Oportunidade em risco';
-    var wa=encodeURIComponent('Olá! Fiz o diagnóstico RQE Endoscopia da APROMED.\n\n👤 '+nm+'\n📊 '+pL+'\n⏳ '+(A.q4||'')+'\n😟 '+(A.q3||'')+'\n📝 '+(A.q6||'')+'\n🎯 '+(A.q5||'')+'\n💡 '+(A.q7||'')+'\n\nGostaria de saber mais sobre o AprovaMed 360°.');
-    c.innerHTML='<div class="res-bar"></div><div class="res-in"><span class="res-badge">'+d.badge+'</span><h2 class="res-t">'+d.t+'</h2><p class="res-b">'+d.b+'</p><div class="res-list">'+it+'</div><a href="https://api.whatsapp.com/send?phone=553198513506&text='+wa+'" target="_blank" rel="noopener" class="bwa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'+d.cta+'</a></div>';
+    var pL=p==='a'?'Preparado sem direção':p==='b'?'Preparação em risco':'Carreira em espera';
+    var wa=encodeURIComponent('Olá! Fiz o diagnóstico de preparação para o RQE em Endoscopia no site da APROMED e gostaria de falar com a equipe.\n\nNome: '+nm+'\nPerfil: '+pL+'\nAtuação sem título: '+(A.q4||'')+'\nMaior preocupação: '+(A.q3||'')+'\nTentativa anterior: '+(A.q6||'')+'\n'+(A.q5||'')+'\nPerda estimada sem RQE: '+(A.q8||'')+'\nColegas com título: '+(A.q9||'')+'\nPeso na decisão: '+(A.q10||'')+'\nInvestimento: '+(A.q7||''));
+    c.innerHTML='<div class="res-bar"></div><div class="res-in">'
+      +'<span class="res-badge">'+d.badge+'</span>'
+      +'<h2 class="res-t">'+d.t+'</h2>'
+      +'<p class="res-b">'+d.b+'</p>'
+      +'<div class="res-list">'+it+'</div>'
+      +'<div style="background:var(--c-mint);border:1px solid var(--c-sage-b);border-radius:8px;padding:14px 16px;margin-bottom:20px;text-align:center">'
+        +'<p style="font-size:.78rem;color:var(--c-forest);font-weight:600;line-height:1.5;margin:0">Um especialista da equipe APROMED vai entrar em contato com você nos próximos minutos para discutir seu plano de aprovação.</p>'
+      +'</div>'
+      +'<a href="https://api.whatsapp.com/send?phone=553198513506&text='+wa+'" target="_blank" rel="noopener" class="bwa">'
+        +'<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
+        +d.cta
+      +'</a>'
+      +'<p style="font-size:.65rem;color:var(--c-slate);text-align:center;margin-top:12px;line-height:1.5">Ou, se preferir, clique acima para iniciar a conversa agora mesmo pelo WhatsApp.</p>'
+    +'</div>';
     document.getElementById('progBar').style.display='none';
     document.getElementById('rScr').classList.add('on');
     window.scrollTo({top:0,behavior:'smooth'});
@@ -519,8 +689,8 @@
     b.disabled=true;b.textContent='Analisando...';
     var crmR=cr.value.replace(/^CRM-/,'').replace(/\D/g,'');
     var up=new URLSearchParams(window.location.search);
-    var pr=prof(),pL=pr==='a'?'Preparado sem direção':pr==='b'?'Em risco de adiamento':'Oportunidade em risco';
-    var payload={"Nome":n.value.trim(),"E-mail":em.value.trim(),"Celular":c.value.trim(),"Número do CRM":'CRM-'+crmR,"UF do CRM":u.value,"utm_source":up.get('utm_source')||'',"utm_medium":up.get('utm_medium')||'',"utm_campaign":up.get('utm_campaign')||'',"utm_content":up.get('utm_content')||'',"utm_term":up.get('utm_term')||'',"posi_auto":up.get('posi_auto')||'',"Curso":"Endoscopia","Quiz_Perfil":pL,"Quiz_Score":sc,"Quiz_Q1_Intencao":A.q1||'',"Quiz_Q2_Metodo":A.q2||'',"Quiz_Q3_Dor":A.q3||'',"Quiz_Q4_Tempo":A.q4||'',"Quiz_Q5_Confianca":A.q5||'',"Quiz_Q6_Tentativa":A.q6||'',"Quiz_Q7_Investimento":A.q7||''};
+    var pr=prof(),pL=pr==='a'?'Preparado sem direção':pr==='b'?'Preparação em risco':'Carreira em espera';
+    var payload={"Nome":n.value.trim(),"E-mail":em.value.trim(),"Celular":c.value.trim(),"Número do CRM":'CRM-'+crmR,"UF do CRM":u.value,"utm_source":up.get('utm_source')||'',"utm_medium":up.get('utm_medium')||'',"utm_campaign":up.get('utm_campaign')||'',"utm_content":up.get('utm_content')||'',"utm_term":up.get('utm_term')||'',"posi_auto":up.get('posi_auto')||'',"Curso":"Endoscopia","Quiz_Perfil":pL,"Quiz_Score":sc,"Quiz_Q1_Intencao":A.q1||'',"Quiz_Q2_Metodo":A.q2||'',"Quiz_Q3_Dor":A.q3||'',"Quiz_Q4_Tempo":A.q4||'',"Quiz_Q5_Confianca":A.q5||'',"Quiz_Q6_Tentativa":A.q6||'',"Quiz_Q7_Investimento":A.q7||'',"Quiz_Q8_CustoFinanceiro":A.q8||'',"Quiz_Q9_Colegas":A.q9||'',"Quiz_Q10_Objecao":A.q10||''};
     try{fetch('https://webhook.kinbox.com.br/v3/inbound/D4bRD6HCD',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)})}catch(x){}
     setTimeout(function(){document.getElementById('fScr').classList.remove('on');showRes()},800);
     return false;
