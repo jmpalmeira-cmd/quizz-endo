@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico RQE Endoscopia 2026 | APROMED</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --c-forest:#14532D;
+    --c-emerald:#166534;
+    --c-sage:#DCFCE7;
+    --c-sage-b:#BBF7D0;
+    --c-mint:#F0FDF4;
+    --c-white:#FFFFFF;
+    --c-snow:#FAFBFC;
+    --c-pearl:#F3F4F6;
+    --c-silver:#E5E7EB;
+    --c-ash:#D1D5DB;
+    --c-slate:#9CA3AF;
+    --c-graph:#6B7280;
+    --c-char:#374151;
+    --c-ink:#111827;
+    --font:'DM Sans',sans-serif;
+    --ease:cubic-bezier(.4,0,.2,1);
+    --ease-out:cubic-bezier(0,0,.2,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+  body{font-family:var(--font);background:var(--c-snow);color:var(--c-ink);min-height:100vh}
+
+  .page{max-width:560px;margin:0 auto;padding:0 20px}
+
+  /* ══ PROGRESS ══ */
+  .prog{display:flex;align-items:center;gap:12px;padding:0 0 28px}
+  .prog-dots{display:flex;gap:5px;flex:1}
+  .prog-dot{height:3px;flex:1;border-radius:2px;background:var(--c-silver);transition:background .4s var(--ease)}
+  .prog-dot.done{background:var(--c-emerald)}
+  .prog-dot.now{background:var(--c-emerald);opacity:.45}
+  .prog-ct{font-size:.62rem;font-weight:700;color:var(--c-slate);letter-spacing:1px;white-space:nowrap}
+
+  /* ══ SCREENS ══ */
+  .scr{display:none;animation:sIn .3s var(--ease) both}
+  .scr.on{display:block}
+  @keyframes sIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ══ CARD ══ */
+  .card{background:var(--c-white);border:1px solid var(--c-silver);border-radius:14px;padding:30px 26px 26px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+
+  /* ══ QUESTION ══ */
+  .qn{font-size:.52rem;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--c-slate);margin-bottom:10px}
+  .qt{font-size:clamp(.98rem,2.6vw,1.12rem);font-weight:700;line-height:1.38;color:var(--c-ink);margin-bottom:22px;letter-spacing:-.01em}
+
+  /* ══ OPTIONS ══ */
+  .opts{display:flex;flex-direction:column;gap:7px}
+  .opt{display:flex;align-items:center;gap:13px;padding:13px 16px;background:var(--c-white);border:1.5px solid var(--c-silver);border-radius:9px;font-family:var(--font);font-size:.84rem;font-weight:500;color:var(--c-char);line-height:1.4;text-align:left;cursor:pointer;outline:none;transition:all .15s var(--ease)}
+  .opt:hover{border-color:var(--c-ash);background:var(--c-pearl)}
+  .opt .ok{flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--c-silver);border-radius:7px;font-size:.58rem;font-weight:800;color:var(--c-slate);background:var(--c-snow);transition:all .15s var(--ease)}
+  .opt:hover .ok{border-color:var(--c-emerald);color:var(--c-emerald);background:var(--c-mint)}
+  .opt.pk{border-color:var(--c-emerald);background:var(--c-mint)}
+  .opt.pk .ok{background:var(--c-emerald);border-color:var(--c-emerald);color:#fff}
+
+  /* ══ TRANSITION / SOCIAL PROOF ══ */
+  .trans{display:none;animation:sIn .3s var(--ease) both}
+  .trans.on{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50vh}
+
+  .trans-card{background:var(--c-white);border:1px solid var(--c-silver);border-radius:14px;padding:40px 28px 32px;box-shadow:0 1px 2px rgba(0,0,0,.03);text-align:center;width:100%;position:relative;overflow:hidden}
+
+  .trans-bar{position:absolute;bottom:0;left:0;height:3px;background:var(--c-emerald);border-radius:0 2px 0 0;width:0;transition:none}
+  .trans-bar.run{transition-property:width;transition-timing-function:linear}
+
+  .trans-over{font-size:.5rem;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--c-slate);margin-bottom:20px}
+
+  .trans-num{font-size:clamp(2.8rem,10vw,3.8rem);font-weight:900;color:var(--c-forest);line-height:1;margin-bottom:2px;font-variant-numeric:tabular-nums}
+  .trans-unit{font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--c-graph);margin-bottom:20px}
+
+  .trans-sep{width:40px;height:1px;background:var(--c-silver);margin:0 auto 20px}
+
+  .trans-h{font-size:clamp(.92rem,2.4vw,1.05rem);font-weight:700;color:var(--c-ink);line-height:1.38;margin-bottom:10px}
+  .trans-p{font-size:.8rem;color:var(--c-graph);line-height:1.65;max-width:400px;margin:0 auto 24px}
+  .trans-p strong{color:var(--c-ink);font-weight:700}
+
+  .trans-metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--c-silver);border-bottom:1px solid var(--c-silver);margin-bottom:0}
+  .trans-m{padding:14px 6px;border-right:1px solid var(--c-silver)}
+  .trans-m:last-child{border-right:none}
+  .trans-mv{font-size:1.1rem;font-weight:900;color:var(--c-forest);line-height:1}
+  .trans-ml{font-size:.45rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--c-slate);margin-top:3px}
+
+  /* Testimonial in transition */
+  .trans-testi{background:var(--c-snow);border:1px solid var(--c-silver);border-radius:9px;padding:16px;text-align:left;margin-bottom:10px}
+  .trans-testi q{display:block;font-size:.78rem;color:var(--c-char);line-height:1.6;font-style:italic;quotes:none}
+  .trans-tw{display:flex;align-items:center;gap:9px;margin-top:10px}
+  .trans-ava{width:30px;height:30px;border-radius:50%;background:var(--c-forest);display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:800;color:#fff;flex-shrink:0}
+  .trans-tn{font-size:.65rem;font-weight:700;color:var(--c-ink)}
+  .trans-tr{font-size:.55rem;color:var(--c-slate);margin-top:1px}
+
+  /* ══ SLIDER ══ */
+  .sl-w{margin-bottom:18px}
+  .sl-l{display:flex;justify-content:space-between;margin-bottom:10px}
+  .sl-lb{font-size:.55rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--c-slate)}
+  .sl-i{width:100%;-webkit-appearance:none;appearance:none;height:4px;background:var(--c-silver);border-radius:2px;outline:none}
+  .sl-i::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--c-forest);cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.1)}
+  .sl-i::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--c-forest);cursor:pointer;border:none}
+  .sl-d{text-align:center;margin-top:14px}
+  .sl-v{font-size:2rem;font-weight:900;color:var(--c-forest);line-height:1}
+  .sl-vl{font-size:.5rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--c-slate);margin-top:3px}
+
+  .btn{width:100%;padding:14px;background:var(--c-forest);color:#fff;font-family:var(--font);font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:none;border-radius:8px;cursor:pointer;transition:all .15s var(--ease);margin-top:18px}
+  .btn:hover{background:var(--c-emerald)}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+
+  /* ══ FORM ══ */
+  .fscr{display:none}.fscr.on{display:block;animation:sIn .3s var(--ease) both}
+  .fhd{text-align:center;margin-bottom:26px}
+  .fic{font-size:1.4rem;margin-bottom:10px}
+  .fh{font-size:clamp(1.05rem,3vw,1.25rem);font-weight:800;color:var(--c-ink);margin-bottom:5px;letter-spacing:-.02em}
+  .fsb{font-size:.8rem;color:var(--c-graph);line-height:1.5}
+  .fsb strong{color:var(--c-emerald);font-weight:700}
+
+  .fg{margin-bottom:9px}
+  .fg input,.fg select{width:100%;padding:12px 13px;background:var(--c-white);border:1.5px solid var(--c-silver);border-radius:8px;font-family:var(--font);font-size:.84rem;color:var(--c-ink);outline:none;transition:border .15s}
+  .fg input::placeholder{color:var(--c-slate);font-weight:400}
+  .fg input:focus,.fg select:focus{border-color:var(--c-emerald);box-shadow:0 0 0 2px rgba(22,101,52,.04)}
+  .fg select{appearance:none;cursor:pointer;color:var(--c-slate);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%239CA3AF' d='M5 7L1 3h8z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px}
+  .fg select option{color:var(--c-ink)}
+  .fg select:valid{color:var(--c-ink)}
+  .frow{display:grid;grid-template-columns:1fr 115px;gap:8px}
+  .fchk{display:flex;align-items:flex-start;gap:9px;margin:16px 0;cursor:pointer}
+  .fchk input{width:16px;height:16px;accent-color:var(--c-emerald);flex-shrink:0;margin-top:2px;cursor:pointer}
+  .fchk span{font-size:.7rem;color:var(--c-graph);line-height:1.4;font-weight:500}
+  .fmsg{text-align:center;margin-top:9px;font-size:.7rem;font-weight:600;display:none}
+  .fmsg.err{color:#B91C1C;display:block}
+  .fi{border-color:#B91C1C !important;background:#FEF2F2 !important}
+  .fi:focus{box-shadow:0 0 0 2px rgba(185,28,28,.04) !important}
+  .fe{color:#B91C1C;font-size:.6rem;margin-top:2px;display:none;font-weight:600}
+  .fe.sh{display:block}
+
+  /* ══ RESULT ══ */
+  .rscr{display:none}.rscr.on{display:block;animation:sIn .4s var(--ease) both}
+  .res{background:var(--c-white);border:1px solid var(--c-silver);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .res-bar{height:3px;background:var(--c-forest)}
+  .res-in{padding:30px 26px}
+  .res-badge{display:inline-block;padding:4px 11px;border-radius:4px;font-size:.52rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+  .res.pA .res-badge{background:var(--c-mint);color:var(--c-forest);border:1px solid var(--c-sage-b)}
+  .res.pB .res-badge{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A}
+  .res.pC .res-badge{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
+  .res-t{font-size:clamp(1.05rem,2.8vw,1.2rem);font-weight:800;line-height:1.3;color:var(--c-ink);margin-bottom:10px;letter-spacing:-.01em}
+  .res-b{font-size:.8rem;color:var(--c-graph);line-height:1.65;margin-bottom:22px}
+  .res-b strong{color:var(--c-ink);font-weight:700}
+  .res-list{margin-bottom:22px}
+  .res-r{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--c-pearl)}
+  .res-r:last-child{border-bottom:none}
+  .res-i{flex-shrink:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--c-mint);border-radius:6px;font-size:.65rem}
+  .res-x{font-size:.76rem;color:var(--c-graph);line-height:1.5}
+  .res-x strong{color:var(--c-ink)}
+
+  .bwa{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:14px;background:var(--c-forest);color:#fff;font-family:var(--font);font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:none;border-radius:8px;cursor:pointer;transition:all .15s var(--ease)}
+  .bwa:hover{background:var(--c-emerald)}
+  .bwa svg{width:17px;height:17px;fill:currentColor}
+
+  .trust{display:flex;justify-content:center;gap:22px;margin-top:24px;padding-top:18px;border-top:1px solid var(--c-silver);flex-wrap:wrap}
+  .trust dt{font-size:.95rem;font-weight:900;color:var(--c-forest);line-height:1}
+  .trust dd{font-size:.45rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--c-slate);margin-top:2px}
+
+  /* ══ START SCREEN ══ */
+  .start{text-align:center;padding:60px 0 40px}
+  .start.hide{display:none}
+  .start h1{font-size:clamp(1.35rem,4.5vw,1.8rem);font-weight:800;line-height:1.22;color:var(--c-ink);margin-bottom:12px;letter-spacing:-.03em}
+  .start h1 em{font-style:normal;color:var(--c-emerald)}
+  .start p{font-size:.86rem;color:var(--c-graph);line-height:1.6;max-width:420px;margin:0 auto}
+  .start-badge{display:inline-block;font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--c-emerald);background:var(--c-mint);border:1px solid var(--c-sage-b);padding:6px 16px;border-radius:4px}
+  .btn-start{display:inline-flex;align-items:center;gap:8px;padding:16px 48px;background:var(--c-forest);color:#fff;font-family:var(--font);font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:none;border-radius:8px;cursor:pointer;transition:all .15s var(--ease)}
+  .btn-start:hover{background:var(--c-emerald);box-shadow:0 4px 16px rgba(20,83,45,.15)}
+  .btn-start svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+  .foot{padding:28px 0 20px;text-align:center;font-size:.55rem;color:var(--c-slate);line-height:1.6}
+
+  @media(max-width:480px){
+    .card,.trans-card,.res-in{padding:22px 18px}
+    .opt{padding:11px 13px;font-size:.8rem}
+    .opt .ok{width:25px;height:25px;font-size:.55rem}
+    .frow{grid-template-columns:1fr 95px;gap:6px}
+    .fg input,.fg select{padding:11px;font-size:.82rem}
+    .trans-metrics{gap:0}
+    .trans-m{padding:10px 4px}
+  }
+</style>
+</head>
+<body>
+
+
+
+<div class="page">
+
+  <!-- START SCREEN -->
+  <section class="start" id="startScreen">
+    <h1>Descubra seu nível de preparação para o <em>RQE em Endoscopia 2026</em></h1>
+    <p>Menos de 2 minutos para receber um diagnóstico personalizado da sua preparação para a prova de título da SOBED.</p>
+    <div style="margin:24px 0 32px"><span class="start-badge">Exclusivo para médicos</span></div>
+    <button class="btn-start" onclick="startQuiz()">
+      Iniciar diagnóstico
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </section>
+
+  <div class="prog" id="progBar" style="display:none">
+    <div class="prog-dots" id="dots"></div>
+    <span class="prog-ct" id="pCt">1 / 7</span>
+  </div>
+
+  <!-- P1 -->
+  <div class="scr" id="s1"><div class="card">
+    <div class="qn">Pergunta 01</div>
+    <div class="qt">Você pretende fazer a prova de título em Endoscopia (SOBED) em 2026?</div>
+    <div class="opts">
+      <button class="opt" onclick="pk(1,'Sim, já estou me preparando',4)"><span class="ok">A</span>Sim, já estou me preparando</button>
+      <button class="opt" onclick="pk(1,'Sim, mas ainda não comecei',3)"><span class="ok">B</span>Sim, mas ainda não comecei a estudar</button>
+      <button class="opt" onclick="pk(1,'Estou considerando',2)"><span class="ok">C</span>Estou considerando, mas não tenho certeza</button>
+      <button class="opt" onclick="pk(1,'Não pretendo em 2026',1)"><span class="ok">D</span>Não pretendo fazer em 2026</button>
+    </div>
+  </div></div>
+
+  <!-- P2 -->
+  <div class="scr" id="s2"><div class="card">
+    <div class="qn">Pergunta 02</div>
+    <div class="qt">Como você está estudando hoje para a prova?</div>
+    <div class="opts">
+      <button class="opt" onclick="pk(2,'Sozinho com materiais próprios',3)"><span class="ok">A</span>Sozinho, com apostilas e materiais próprios</button>
+      <button class="opt" onclick="pk(2,'Videoaulas e cursos online',3)"><span class="ok">B</span>Videoaulas gravadas / cursos online</button>
+      <button class="opt" onclick="pk(2,'Estudo em grupo',2)"><span class="ok">C</span>Estudo em grupo ou com colegas</button>
+      <button class="opt" onclick="pk(2,'Não comecei a estudar',1)"><span class="ok">D</span>Não comecei a estudar ainda</button>
+    </div>
+  </div></div>
+
+  <!-- P3 -->
+  <div class="scr" id="s3"><div class="card">
+    <div class="qn">Pergunta 03</div>
+    <div class="qt">Qual a sua maior preocupação em relação à prova de título?</div>
+    <div class="opts">
+      <button class="opt" onclick="pk(3,'Não sei o que a banca cobra',0)"><span class="ok">A</span>Não sei o que a banca realmente cobra</button>
+      <button class="opt" onclick="pk(3,'Falta tempo com a rotina',0)"><span class="ok">B</span>Falta tempo para estudar com a rotina de plantões</button>
+      <button class="opt" onclick="pk(3,'Medo de reprovar',0)"><span class="ok">C</span>Medo de reprovar e perder mais um ano</button>
+      <button class="opt" onclick="pk(3,'Conhecimento não vira acerto',0)"><span class="ok">D</span>Meu conhecimento prático não se traduz em acertos</button>
+    </div>
+  </div></div>
+
+  <!-- TRANSIÇÃO 1 (auto) -->
+  <div class="trans" id="t1">
+    <div class="trans-card">
+      <div class="trans-over">Resultados comprovados</div>
+      <div class="trans-num" id="tn1">0</div>
+      <div class="trans-unit">Médicos já preparados</div>
+      <div class="trans-sep"></div>
+      <div class="trans-h">Você não está sozinho nessa jornada.</div>
+      <div class="trans-p">Em mais de 20 anos, a APROMED preparou milhares de médicos para provas de título com <strong>98,9% de excelência em parecer técnico da UFMG</strong>.</div>
+      <div class="trans-metrics">
+        <div class="trans-m"><div class="trans-mv">20+</div><div class="trans-ml">Anos</div></div>
+        <div class="trans-m"><div class="trans-mv">98,9%</div><div class="trans-ml">Excelência UFMG</div></div>
+        <div class="trans-m"><div class="trans-mv">+3.000h</div><div class="trans-ml">Mentoria</div></div>
+      </div>
+      <div class="trans-bar" id="tb1"></div>
+    </div>
+  </div>
+
+  <!-- P4 -->
+  <div class="scr" id="s4"><div class="card">
+    <div class="qn">Pergunta 04</div>
+    <div class="qt">Há quantos anos você atua em Endoscopia sem o título de especialista?</div>
+    <div class="opts">
+      <button class="opt" onclick="pk(4,'Menos de 2 anos',1)"><span class="ok">A</span>Menos de 2 anos</button>
+      <button class="opt" onclick="pk(4,'Entre 2 e 5 anos',2)"><span class="ok">B</span>Entre 2 e 5 anos</button>
+      <button class="opt" onclick="pk(4,'Entre 5 e 10 anos',3)"><span class="ok">C</span>Entre 5 e 10 anos</button>
+      <button class="opt" onclick="pk(4,'Mais de 10 anos',4)"><span class="ok">D</span>Mais de 10 anos</button>
+    </div>
+  </div></div>
+
+  <!-- P5 SLIDER -->
+  <div class="scr" id="s5"><div class="card">
+    <div class="qn">Pergunta 05</div>
+    <div class="qt">De 0 a 10, quão confiante você se sente para passar na prova hoje?</div>
+    <div class="sl-w">
+      <div class="sl-l"><span class="sl-lb">Nada confiante</span><span class="sl-lb">Totalmente preparado</span></div>
+      <input type="range" min="0" max="10" value="5" class="sl-i" id="slider">
+      <div class="sl-d"><div class="sl-v" id="slV">5</div><div class="sl-vl">sua confiança</div></div>
+    </div>
+    <button class="btn" onclick="pkSl()">Continuar</button>
+  </div></div>
+
+  <!-- TRANSIÇÃO 2 (auto) -->
+  <div class="trans" id="t2">
+    <div class="trans-card">
+      <div class="trans-over">Quem já passou sabe</div>
+      <div class="trans-sep" style="margin-top:0"></div>
+      <div class="trans-h">A diferença entre quem passa e quem adia é o método.</div>
+      <div class="trans-testi">
+        <q>As mentorias semanais me ajudaram a identificar exatamente onde eu errava e a desenvolver um raciocínio clínico mais preciso para a prova.</q>
+        <div class="trans-tw"><div class="trans-ava">RM</div><div><div class="trans-tn">Dr. Rafael Martins</div><div class="trans-tr">Aprovado — Endoscopia / SOBED</div></div></div>
+      </div>
+      <div class="trans-testi">
+        <q>A abordagem prática mudou completamente minha forma de estudar. O acompanhamento constante me deu a segurança que faltava.</q>
+        <div class="trans-tw"><div class="trans-ava">AC</div><div><div class="trans-tn">Dra. Ana Carolina Souza</div><div class="trans-tr">Aprovada — Gastroenterologia</div></div></div>
+      </div>
+      <div class="trans-bar" id="tb2"></div>
+    </div>
+  </div>
+
+  <!-- P6 -->
+  <div class="scr" id="s6"><div class="card">
+    <div class="qn">Pergunta 06</div>
+    <div class="qt">Você já tentou a prova de título em Endoscopia antes?</div>
+    <div class="opts">
+      <button class="opt" onclick="pk(6,'Nunca tentei',2)"><span class="ok">A</span>Não, será minha primeira tentativa</button>
+      <button class="opt" onclick="pk(6,'Sim, não fui aprovado',3)"><span class="ok">B</span>Sim, mas não fui aprovado</button>
+      <button class="opt" onclick="pk(6,'Reprovei mais de uma vez',4)"><span class="ok">C</span>Sim, já reprovei mais de uma vez</button>
+      <button class="opt" onclick="pk(6,'Fiz outra especialidade',1)"><span class="ok">D</span>Não, mas já fiz prova de outra especialidade</button>
+    </div>
+  </div></div>
+
+  <!-- P7 -->
+  <div class="scr" id="s7"><div class="card">
+    <div class="qn">Pergunta 07</div>
+    <div class="qt">Se existisse um método comprovado com acompanhamento semanal de especialistas titulados, você investiria na sua aprovação em 2026?</div>
+    <div class="opts">
+      <button class="opt" onclick="pk(7,'Sim, seria prioridade',4)"><span class="ok">A</span>Sim, seria prioridade para mim</button>
+      <button class="opt" onclick="pk(7,'Sim, se acessível',3)"><span class="ok">B</span>Sim, se o investimento for acessível</button>
+      <button class="opt" onclick="pk(7,'Talvez',2)"><span class="ok">C</span>Talvez, dependeria de mais informações</button>
+      <button class="opt" onclick="pk(7,'Não no momento',1)"><span class="ok">D</span>Não no momento</button>
+    </div>
+  </div></div>
+
+  <!-- FORM -->
+  <div class="fscr" id="fScr"><div class="card">
+    <div class="fhd">
+      <div class="fic">📋</div>
+      <div class="fh">Seu diagnóstico está pronto.</div>
+      <p class="fsb">Preencha seus dados para acessar seu <strong>resultado personalizado</strong>.</p>
+    </div>
+    <form id="lf" onsubmit="return sub(event)">
+      <div class="fg"><input type="text" id="nome" placeholder="Nome" required></div>
+      <div class="fg"><input type="email" id="email" placeholder="E-mail" required></div>
+      <div class="fg"><input type="tel" id="cel" placeholder="Celular" required></div>
+      <div class="frow">
+        <div class="fg"><input type="text" id="crm" placeholder="Número do CRM" required></div>
+        <div class="fg"><select id="uf" required><option value="">UF</option><option>AC</option><option>AL</option><option>AM</option><option>AP</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MG</option><option>MS</option><option>MT</option><option>PA</option><option>PB</option><option>PE</option><option>PI</option><option>PR</option><option>RJ</option><option>RN</option><option>RO</option><option>RR</option><option>RS</option><option>SC</option><option>SE</option><option>SP</option><option>TO</option></select></div>
+      </div>
+      <label class="fchk"><input type="checkbox" id="conf" required><span>Declaro que sou médico(a) e possuo CRM ativo.</span></label>
+      <button type="submit" class="btn" id="sbtn" style="margin-top:0">Ver meu diagnóstico</button>
+      <div class="fmsg" id="fmsg"></div>
+    </form>
+  </div></div>
+
+  <!-- RESULT -->
+  <div class="rscr" id="rScr">
+    <div class="res" id="rCard"></div>
+    <dl class="trust">
+      <div><dt>+1.500</dt><dd>Médicos preparados</dd></div>
+      <div><dt>20+</dt><dd>Anos experiência</dd></div>
+      <div><dt>98,9%</dt><dd>Excelência UFMG</dd></div>
+    </dl>
+  </div>
+
+  <footer class="foot">APROMED Educação em Ciências da Saúde LTDA · CNPJ 33.536.994/0001-14<br>Av. Afonso Pena 3130 · Belo Horizonte – MG</footer>
+</div>
+
+<script>
+(function(){
+  /* ══ START SCREEN ══ */
+  window.startQuiz=function(){
+    document.getElementById('startScreen').classList.add('hide');
+    document.getElementById('progBar').style.display='';
+    document.getElementById('s1').classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  var A={},sc=0,TQ=7;
+  var flow=['s1','s2','s3','t1','s4','s5','t2','s6','s7','form'];
+  var idx=0,qN=1;
+  var TRANS_TIME=4500; /* ms auto-advance */
+
+  /* Dots */
+  var dotsEl=document.getElementById('dots');
+  for(var i=0;i<flow.length-1;i++){var d=document.createElement('div');d.className='prog-dot'+(i===0?' now':'');dotsEl.appendChild(d)}
+  var dots=dotsEl.children;
+
+  function syncP(){for(var i=0;i<dots.length;i++)dots[i].className='prog-dot'+(i<idx?' done':i===idx?' now':'');document.getElementById('pCt').textContent=qN+' / '+TQ}
+
+  function hideAll(){document.querySelectorAll('.scr,.trans,.fscr,.rscr').forEach(function(e){e.classList.remove('on')})}
+
+  function show(id){
+    hideAll();
+    var el=document.getElementById(id);
+    if(id==='form'){document.getElementById('progBar').style.display='none';document.getElementById('fScr').classList.add('on')}
+    else{
+      document.getElementById('progBar').style.display=(id[0]==='t')?'none':'';
+      el.classList.add('on');
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function go(){
+    idx++;if(idx>=flow.length)return;
+    var nxt=flow[idx];
+    /* Update question counter for question screens */
+    if(nxt[0]==='s'){var n=parseInt(nxt[1]);if(!isNaN(n))qN=n}
+    syncP();
+    show(nxt==='form'?'form':nxt);
+
+    /* Auto-advance transitions */
+    if(nxt==='t1'){runTrans('t1','tb1','tn1',1500,TRANS_TIME)}
+    if(nxt==='t2'){runTrans('t2','tb2',null,0,TRANS_TIME)}
+  }
+
+  /* ══ TRANSITION ANIMATION ══ */
+  function runTrans(id,barId,countId,countTarget,duration){
+    /* Animate progress bar */
+    var bar=document.getElementById(barId);
+    bar.style.width='0%';
+    bar.classList.remove('run');
+    requestAnimationFrame(function(){
+      bar.style.transitionDuration=duration+'ms';
+      bar.classList.add('run');
+      requestAnimationFrame(function(){bar.style.width='100%'});
+    });
+
+    /* Counter animation */
+    if(countId){
+      var el=document.getElementById(countId);
+      var start=0,end=countTarget,dur=1800;
+      var t0=performance.now();
+      function tick(now){
+        var p=Math.min((now-t0)/dur,1);
+        /* ease out */
+        var ep=1-Math.pow(1-p,3);
+        var v=Math.round(start+(end-start)*ep);
+        el.textContent='+'+v.toLocaleString('pt-BR');
+        if(p<1)requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* Auto-advance */
+    setTimeout(go,duration);
+  }
+
+  /* ══ PICK ══ */
+  window.pk=function(q,t,p){
+    A['q'+q]=t;sc+=p;
+    var el=document.getElementById('s'+q);
+    el.querySelectorAll('.opt').forEach(function(b){b.classList.remove('pk')});
+    event.currentTarget.classList.add('pk');
+    setTimeout(go,280);
+  };
+
+  /* Slider */
+  var sl=document.getElementById('slider'),dsp=document.getElementById('slV');
+  sl.addEventListener('input',function(){dsp.textContent=sl.value});
+  window.pkSl=function(){var v=parseInt(sl.value);A.q5='Confiança: '+v+'/10';sc+=(v<=3?4:v<=5?3:v<=7?2:1);go()};
+
+  /* ══ PROFILE ══ */
+  function prof(){return sc>=17?'a':sc>=10?'b':'c'}
+  var P={
+    a:{badge:'Preparado sem direção',t:'Você tem o conhecimento. Falta o sistema certo para transformar isso em aprovação.',b:'Seu diagnóstico mostra experiência sólida e intenção clara. O que falta não é mais estudo — é <strong>método, direção e um sistema validado que organize tudo em aprovação</strong>.',items:[{i:'🎯',x:'<strong>Mapa 80/20 da banca:</strong> Estude apenas o que cai, na ordem certa.'},{i:'📝',x:'<strong>+500 questões comentadas:</strong> Simulados cronometrados no formato da SOBED.'},{i:'👨‍⚕️',x:'<strong>Mentorias semanais ao vivo:</strong> Casos clínicos com especialistas titulados.'},{i:'📌',x:'<strong>Revisão 7-3-1:</strong> Plano intensivo para os últimos dias antes da prova.'}],cta:'Falar com a equipe APROMED'},
+    b:{badge:'Em risco de adiamento',t:'A prova de 2026 se aproxima. Cada semana sem direção é uma semana perdida.',b:'Você tem a intenção, mas a preparação não está no ritmo. <strong>Sem um plano claro, o risco de mais um ano sem o título é real.</strong>',items:[{i:'📋',x:'<strong>Fase a fase:</strong> Do zero à prova, com clareza total do que estudar.'},{i:'⏱️',x:'<strong>Sua rotina:</strong> Um final de semana por mês. Sem abrir mão de plantões.'},{i:'💬',x:'<strong>Suporte real:</strong> Dúvidas respondidas por quem já passou pela prova.'},{i:'📌',x:'<strong>Mega Revisão 7-3-1:</strong> Revisão intensiva nos últimos 7 dias.'}],cta:'Garantir minha preparação'},
+    c:{badge:'Oportunidade em risco',t:'O RQE é o que separa sua carreira do próximo nível.',b:'O RQE pode não ser prioridade hoje — mas <strong>sem o título, vagas, credenciamentos e posições de liderança continuam inacessíveis</strong>.',items:[{i:'🛡️',x:'<strong>Blindagem jurídica:</strong> Divulgue sua especialidade com respaldo.'},{i:'💰',x:'<strong>Honorários:</strong> Comande o valor que sua expertise merece.'},{i:'🚪',x:'<strong>Acesso total:</strong> Concursos e coordenação exigem o RQE.'},{i:'👑',x:'<strong>Autoridade:</strong> Seu nome ganha peso em hospitais e sociedades.'}],cta:'Entender o impacto do RQE'}
+  };
+
+  function showRes(){
+    var p=prof(),d=P[p],c=document.getElementById('rCard');
+    c.className='res p'+p.toUpperCase();
+    var it=d.items.map(function(x){return'<div class="res-r"><div class="res-i">'+x.i+'</div><div class="res-x">'+x.x+'</div></div>'}).join('');
+    var nm=document.getElementById('nome').value.trim();
+    var pL=p==='a'?'Preparado sem direção':p==='b'?'Em risco de adiamento':'Oportunidade em risco';
+    var wa=encodeURIComponent('Olá! Fiz o diagnóstico RQE Endoscopia da APROMED.\n\n👤 '+nm+'\n📊 '+pL+'\n⏳ '+(A.q4||'')+'\n😟 '+(A.q3||'')+'\n📝 '+(A.q6||'')+'\n🎯 '+(A.q5||'')+'\n💡 '+(A.q7||'')+'\n\nGostaria de saber mais sobre o AprovaMed 360°.');
+    c.innerHTML='<div class="res-bar"></div><div class="res-in"><span class="res-badge">'+d.badge+'</span><h2 class="res-t">'+d.t+'</h2><p class="res-b">'+d.b+'</p><div class="res-list">'+it+'</div><a href="https://api.whatsapp.com/send?phone=553198513506&text='+wa+'" target="_blank" rel="noopener" class="bwa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'+d.cta+'</a></div>';
+    document.getElementById('progBar').style.display='none';
+    document.getElementById('rScr').classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  /* ══ VALIDATION ══ */
+  var DDD=[11,12,13,14,15,16,17,18,19,21,22,24,27,28,31,32,33,34,35,37,38,41,42,43,44,45,46,47,48,49,51,53,54,55,61,62,63,64,65,66,67,68,69,71,73,74,75,77,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99];
+  function sE(f,m){f.classList.add('fi');var e=f.parentNode.querySelector('.fe');if(!e){e=document.createElement('div');e.className='fe';f.parentNode.appendChild(e)}e.textContent=m;e.classList.add('sh')}
+  function cE(f){f.classList.remove('fi');var e=f.parentNode.querySelector('.fe');if(e)e.classList.remove('sh')}
+  function cAll(){document.querySelectorAll('.fi').forEach(cE)}
+  function vP(v){var r=v.replace(/\D/g,'');if(r.length!==11)return'11 dígitos.';if(DDD.indexOf(parseInt(r.slice(0,2)))===-1)return'DDD inválido.';if(r[2]!=='9')return'9 após DDD.';if(/^(\d)\1+$/.test(r.slice(2))||/^(\d)\1+$/.test(r.slice(3)))return'Inválido.';return''}
+  function vC(v){var r=v.replace(/^CRM-/,'').replace(/\D/g,'');if(!r)return'Informe o CRM.';if(r.length<4||r.length>6)return'4-6 dígitos.';if(/^0/.test(r)||/^(\d)\1+$/.test(r))return'Inválido.';if(['1234','1000','10000','100000'].indexOf(r)!==-1)return'Inválido.';return''}
+  function vN(v){var t=v.trim();if(t.length<3)return'Informe seu nome.';if(/\d/.test(t))return'Sem números.';return''}
+  function vE(v){var t=v.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t))return'E-mail inválido.';if(['test.com','exemplo.com','teste.com','asd.com','abc.com'].indexOf(t.split('@')[1].toLowerCase())!==-1)return'Use e-mail válido.';return''}
+
+  var _cp=0;
+  document.addEventListener('input',function(e){
+    if(e.target.id==='cel'){var r=e.target.value.replace(/\D/g,''),del=r.length<_cp;_cp=r.length;if(del&&r.length<=1){e.target.value=r.length?'('+r:'';cE(e.target);return}var v=r.slice(0,11);if(v.length>7)v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);else if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);else if(v.length)v='('+v;e.target.value=v;cE(e.target);if(del)return;if(r.length>=2&&DDD.indexOf(parseInt(r.slice(0,2)))===-1){sE(e.target,'DDD inválido.');return}if(r.length>=3&&r[2]!=='9'){sE(e.target,'9 após DDD.');return}if(r.length===11&&(/^(\d)\1+$/.test(r.slice(2))||/^(\d)\1+$/.test(r.slice(3)))){sE(e.target,'Inválido.');return}}
+    if(e.target.id==='crm'){var c=e.target.value.replace(/^CRM-/,'').replace(/\D/g,'').slice(0,6);e.target.value=c?'CRM-'+c:'';cE(e.target);if(c.length>=4){var er=vC(e.target.value);if(er)sE(e.target,er)}return}
+    if(['nome','email','uf'].indexOf(e.target.id)!==-1)cE(e.target);
+  },true);
+  document.addEventListener('focusout',function(e){
+    if(e.target.id==='cel'&&e.target.value){var r=vP(e.target.value);if(r)sE(e.target,r)}
+    if(e.target.id==='crm'){if(e.target.value==='CRM-'){e.target.value='';return}if(e.target.value){var r=vC(e.target.value);if(r)sE(e.target,r)}}
+    if(e.target.id==='nome'&&e.target.value){var r=vN(e.target.value);if(r)sE(e.target,r)}
+    if(e.target.id==='email'&&e.target.value){var r=vE(e.target.value);if(r)sE(e.target,r)}
+  },true);
+  document.addEventListener('focusin',function(e){if(e.target.id==='crm'&&!e.target.value)e.target.value='CRM-'},true);
+
+  /* ══ SUBMIT ══ */
+  window.sub=function(e){
+    e.preventDefault();cAll();
+    var n=document.getElementById('nome'),em=document.getElementById('email'),c=document.getElementById('cel'),cr=document.getElementById('crm'),u=document.getElementById('uf'),co=document.getElementById('conf'),b=document.getElementById('sbtn'),m=document.getElementById('fmsg');
+    var fe=null;
+    var e1=vN(n.value);if(e1){sE(n,e1);if(!fe)fe=n}
+    var e2=vE(em.value);if(e2){sE(em,e2);if(!fe)fe=em}
+    var e3=vP(c.value);if(e3){sE(c,e3);if(!fe)fe=c}
+    var e4=vC(cr.value);if(e4){sE(cr,e4);if(!fe)fe=cr}
+    if(!u.value){sE(u,'Selecione UF.');if(!fe)fe=u}
+    if(!co.checked){m.textContent='Confirme o CRM.';m.className='fmsg err';if(!fe)fe=co}
+    if(fe){fe.focus();return false}
+    b.disabled=true;b.textContent='Analisando...';
+    var crmR=cr.value.replace(/^CRM-/,'').replace(/\D/g,'');
+    var up=new URLSearchParams(window.location.search);
+    var pr=prof(),pL=pr==='a'?'Preparado sem direção':pr==='b'?'Em risco de adiamento':'Oportunidade em risco';
+    var payload={"Nome":n.value.trim(),"E-mail":em.value.trim(),"Celular":c.value.trim(),"Número do CRM":'CRM-'+crmR,"UF do CRM":u.value,"utm_source":up.get('utm_source')||'',"utm_medium":up.get('utm_medium')||'',"utm_campaign":up.get('utm_campaign')||'',"utm_content":up.get('utm_content')||'',"utm_term":up.get('utm_term')||'',"posi_auto":up.get('posi_auto')||'',"Curso":"Endoscopia","Quiz_Perfil":pL,"Quiz_Score":sc,"Quiz_Q1_Intencao":A.q1||'',"Quiz_Q2_Metodo":A.q2||'',"Quiz_Q3_Dor":A.q3||'',"Quiz_Q4_Tempo":A.q4||'',"Quiz_Q5_Confianca":A.q5||'',"Quiz_Q6_Tentativa":A.q6||'',"Quiz_Q7_Investimento":A.q7||''};
+    try{fetch('https://webhook.kinbox.com.br/v3/inbound/D4bRD6HCD',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)})}catch(x){}
+    setTimeout(function(){document.getElementById('fScr').classList.remove('on');showRes()},800);
+    return false;
+  };
+})();
+</script>
+</body>
+</html>
